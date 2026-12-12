@@ -1,3 +1,7 @@
+## 26.12.12 — 2026-12-12
+- Fixed a server memory leak when mobs despawn or unload with their chunks. KineticArmory now releases their cached set state when they leave the world. Players and entities moving between dimensions keep their existing behavior.
+- 修复生物消失或随区块卸载后套装缓存仍占用服务端内存的问题。保留玩家和跨维度转移实体原有的套装处理逻辑。
+
 ## 26.10.26 — 2026-10-26
 - Saving the set list says whether anything was saved.
 - 套装列表点击保存后会提示是否有修改被保存。

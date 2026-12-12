@@ -63,6 +63,14 @@ public class ArmorManager {
         KineticServerEvents.onStarted(KineticEventPriority.NORMAL, ArmorManager::onServerStarted);
         KineticServerEvents.onTick(KineticEventPriority.NORMAL, KineticServerEvents.TickPhase.END, ArmorManager::onServerTick);
         KineticWorldEvents.onEntityJoin(KineticEventPriority.NORMAL, context -> onEntityJoin(context.entity()));
+        KineticWorldEvents.onEntityLeave(KineticEventPriority.NORMAL, (entity, level) -> {
+            // The destination can already own this UUID when the source level stops tracking it.
+            // Players keep input and login rechecks across transfers, and are cleared on logout or death.
+            if (level instanceof ServerLevel && entity instanceof LivingEntity living && !(living instanceof Player)
+                    && living.getRemovalReason() != Entity.RemovalReason.CHANGED_DIMENSION) {
+                clearRuntimeCache(living);
+            }
+        });
         KineticLivingEvents.onHurt(KineticEventPriority.NORMAL, ArmorManager::onLivingHurt);
         KineticLivingEvents.onDamage(KineticEventPriority.NORMAL, ArmorManager::onLivingDamage);
         KineticLivingEvents.onAttack(KineticEventPriority.NORMAL, ArmorManager::onLivingAttack);
